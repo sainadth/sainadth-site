@@ -1,0 +1,197 @@
+/* Desktop: base, wallpaper, menu bar, desktop icons, app icons, Dock, search, start-up. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 14px/1.45 var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  font-feature-settings: "cv11", "ss01";
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: default; }
+a { color: var(--accent); }
+img, video { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.noscript-list { position: fixed; inset: 0; z-index: 100; overflow: auto; padding: 32px 16px 64px; background: var(--win); color: var(--ink); }
+.noscript-list > * { max-width: 70ch; }
+.noscript-list ul { padding-left: 24px; }
+.noscript-list a { color: var(--accent); }
+.noscript-list li span { color: var(--ink-3); }
+.noscript-list li p { margin: 4px 0 0; }
+
+/* ---------- wallpaper ---------- */
+.wallpaper { position: fixed; inset: 0; z-index: 0; }
+.wallpaper svg { width: 100%; height: 100%; display: block; }
+.shimmer rect { animation: shimmer 6s ease-in-out infinite alternate; }
+.shimmer rect:nth-child(2n) { animation-duration: 7.5s; animation-delay: -2s; }
+.shimmer rect:nth-child(3n) { animation-duration: 5s; animation-delay: -3s; }
+@keyframes shimmer { from { opacity: .25; } to { opacity: 1; } }
+
+/* ================= DESKTOP ================= */
+.mac { position: fixed; inset: 0; z-index: 1; }
+.ios { display: none; }
+.mac[hidden], .ios[hidden] { display: none !important; }
+
+/* menu bar: translucent, as the idiom requires */
+.menubar {
+  position: absolute; inset: 0 0 auto 0; height: var(--menubar-h); z-index: 9000;
+  display: flex; justify-content: space-between; align-items: center; padding: 0 8px;
+  background: rgba(244, 241, 236, .74);
+  -webkit-backdrop-filter: saturate(180%) blur(24px); backdrop-filter: saturate(180%) blur(24px);
+  box-shadow: 0 .5px 0 rgba(0, 0, 0, .14);
+  font-size: 13px; user-select: none;
+}
+.mb-left, .mb-right { display: flex; align-items: center; height: 100%; gap: 2px; }
+.mb-item {
+  height: 22px; padding: 0 12px; border-radius: 5px; display: inline-flex; align-items: center;
+  color: var(--ink); white-space: nowrap;
+}
+.mb-item.app { font-weight: 700; padding-left: 12px; }
+.mb-item:hover, .mb-item[aria-expanded="true"] { background: rgba(0, 0, 0, .09); }
+.mb-item:focus-visible { outline-offset: -2px; }
+.mb-icon { padding: 0 8px; }
+.mb-clock { padding: 0 12px 0 8px; font-variant-numeric: tabular-nums; font-weight: 500; }
+
+.menu {
+  position: absolute; top: calc(var(--menubar-h) - 2px); min-width: 232px; max-width: 380px; z-index: 9100;
+  padding: 4px; border-radius: 9px;
+  background: rgba(246, 244, 240, .86);
+  -webkit-backdrop-filter: saturate(180%) blur(30px); backdrop-filter: saturate(180%) blur(30px);
+  box-shadow: var(--shadow-pop);
+  font-size: 13px;
+  transition: opacity 150ms ease;
+}
+.menu[data-closing] { opacity: 0; }
+.menu [role="menuitem"] {
+  display: flex; width: 100%; justify-content: space-between; gap: 24px; align-items: center;
+  padding: 4px 12px; border-radius: 5px; text-align: left; color: var(--ink); text-decoration: none;
+  line-height: 18px; min-height: 24px;
+}
+.menu [role="menuitem"] .k { color: var(--ink-3); font-size: 12px; white-space: nowrap; }
+.menu [role="menuitem"] .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu [role="menuitem"]:hover, .menu [role="menuitem"]:focus { background: var(--accent); color: var(--white); outline: none; }
+.menu [role="menuitem"]:hover .k, .menu [role="menuitem"]:focus .k { color: rgba(255, 255, 255, .85); }
+.menu .sep { height: 1px; margin: 4px 12px; background: var(--sep); }
+.menu .dot { width: 10px; height: 10px; border-radius: 3px; flex: none; margin-right: 8px; }
+
+/* desktop */
+.desktop { position: absolute; inset: var(--menubar-h) 0 0 0; }
+.desk-icons {
+  position: absolute; top: 16px; right: 24px; z-index: 2;
+  display: grid; grid-template-columns: repeat(2, 112px); gap: 8px; justify-items: center; align-items: start;
+}
+.desk-icon {
+  width: 112px; padding: 8px 0 4px; border-radius: 8px; display: grid; justify-items: center; align-content: start; gap: 4px;
+  color: var(--white); text-align: center;
+}
+.desk-icon .appicon { width: 60px; height: 60px; flex: none; transition: transform 160ms var(--ease-out); }
+.desk-icon:hover .appicon { transform: scale(1.04); }
+.desk-icon:active .appicon { transform: scale(.94); }
+/* Labels sit on a frosted pill, never straight on the wallpaper (spec 4.6). */
+.desk-icon > span:not(.appicon) {
+  max-width: 100%; font-size: 12.5px; font-weight: 500; line-height: 1.25; padding: 2px 8px; border-radius: 6px; text-align: center; overflow-wrap: anywhere;
+  background: var(--label-pill); -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+}
+.desk-icon[aria-pressed="true"] .appicon, .desk-icon:focus-visible .appicon { outline: 2px solid var(--white); outline-offset: 2px; }
+.desk-icon[aria-pressed="true"] > span:not(.appicon), .desk-icon:focus-visible > span:not(.appicon) { background: var(--accent); }
+.desk-icon:focus-visible { outline: none; }
+
+/* ---------- app icons (dock, phone, headers) ---------- */
+.appicon {
+  --c1: var(--icon-c1); --c2: var(--icon-c2);
+  width: 100%; height: 100%; display: block; border-radius: 23%;
+  background: linear-gradient(160deg, var(--c1), var(--c2));
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .22), inset 0 1px 0 rgba(255, 255, 255, .35), 0 1px 2px rgba(0, 0, 0, .25), 0 6px 14px -6px rgba(0, 0, 0, .45);
+  position: relative; overflow: hidden;
+}
+.appicon::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 70% at 30% 0%, rgba(255, 255, 255, .32), transparent 60%); }
+.appicon svg { position: absolute; inset: 18%; width: 64%; height: 64%; }
+
+/* ---------- skip link: off screen until it takes focus ---------- */
+.skip-link {
+  position: fixed; left: 16px; top: 8px; z-index: 10000; padding: 8px 16px; border-radius: 8px;
+  background: var(--white); color: var(--ink); font: 600 13px var(--font); text-decoration: none;
+  box-shadow: var(--shadow-pop); transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; outline: 2px solid var(--accent); outline-offset: 2px; }
+.desktop:focus { outline: none; }
+@media (max-width: 760px) { .skip-link { display: none; } }
+
+/* ---------- dock ---------- */
+.dock-wrap { position: absolute; left: 0; right: 0; bottom: 8px; z-index: 8000; display: flex; justify-content: center; pointer-events: none; }
+.dock { position: relative; pointer-events: auto; padding: 0 8px; }
+.dock-bg {
+  position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--dock-base) + 14px); border-radius: 20px;
+  background: rgba(244, 241, 236, .3);
+  -webkit-backdrop-filter: saturate(160%) blur(22px); backdrop-filter: saturate(160%) blur(22px);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .45), 0 0 0 .5px rgba(0, 0, 0, .18), 0 12px 32px -10px rgba(0, 0, 0, .45);
+}
+.dock-items { position: relative; display: flex; align-items: flex-end; list-style: none; margin: 0; padding: 0 2px 8px; gap: 0; height: calc(var(--dock-base) + 14px); }
+.dock-item { position: relative; width: var(--dock-base); height: var(--dock-base); margin: 0 4px; flex: none; }
+.dock-item > button { width: 100%; height: 100%; display: block; border-radius: 23%; transform-origin: 50% 100%; }
+.dock-item > button:focus-visible { outline-offset: 3px; }
+.dock-item .bounce { width: 100%; height: 100%; display: block; }
+.dock-item .run {
+  position: absolute; left: 50%; bottom: -4px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%;
+  background: rgba(20, 20, 22, .82); box-shadow: 0 0 0 .5px rgba(255, 255, 255, .5); opacity: 0; transition: opacity 200ms ease;
+}
+.dock-item.running .run { opacity: 1; }
+.dock-sep { width: 1px; height: calc(var(--dock-base) - 6px); background: rgba(255, 255, 255, .35); box-shadow: 1px 0 0 rgba(0, 0, 0, .12); margin: 0 8px 4px; align-self: flex-end; flex: none; }
+.dock-tip {
+  position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%);
+  padding: 4px 12px; border-radius: 7px; white-space: nowrap; pointer-events: none;
+  background: rgba(246, 244, 240, .9); color: var(--ink); font-size: 13px; font-weight: 500;
+  box-shadow: var(--shadow-pop); opacity: 0;
+}
+.dock-tip::after { content: ""; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: rgba(246, 244, 240, .9); }
+.dock-item:hover .dock-tip, .dock-item:focus-within .dock-tip { opacity: 1; }
+
+/* ---------- search ---------- */
+.spot-scrim { position: fixed; inset: 0; z-index: 9500; }
+.spot-scrim[hidden] { display: none; }
+.spot {
+  position: absolute; left: 50%; top: 18vh; width: min(760px, calc(100vw - 32px)); transform: translateX(-50%);
+  border-radius: 16px; overflow: hidden;
+  background: rgba(246, 244, 240, .88);
+  -webkit-backdrop-filter: saturate(180%) blur(40px); backdrop-filter: saturate(180%) blur(40px);
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .22), 0 24px 70px -10px rgba(5, 15, 25, .55);
+}
+.spot-field { display: flex; align-items: center; gap: 12px; padding: 0 16px 0 16px; height: 56px; color: var(--ink-3); }
+.spot-field input { flex: 1; height: 100%; border: 0; background: none; font: 400 21px var(--font); color: var(--ink); outline: none; letter-spacing: -0.01em; }
+.spot-field input::placeholder { color: var(--placeholder); }
+.spot-esc { font-size: 12px; }
+.spot-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; height: 380px; box-shadow: inset 0 .5px 0 var(--sep); }
+.spot-body.empty { height: auto; }
+.spot-list { list-style: none; margin: 0; padding: 8px; overflow: auto; }
+.spot-list .grp { padding: 8px 12px 4px; font-size: 11.5px; font-weight: 650; color: var(--ink-3); }
+.spot-opt { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 8px; font-size: 13.5px; cursor: default; }
+.spot-opt .ic { width: 24px; height: 24px; flex: none; }
+.spot-opt .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spot-opt .k { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.spot-opt[aria-selected="true"] { background: var(--accent); color: var(--white); }
+.spot-opt[aria-selected="true"] .k { color: rgba(255, 255, 255, .85); }
+.spot-none { padding: 16px 16px; color: var(--ink-3); font-size: 13.5px; }
+.spot-preview { padding: 16px 16px; box-shadow: inset .5px 0 0 var(--sep); overflow: auto; }
+.spot-preview .pv-ic { width: 44px; height: 44px; margin-bottom: 12px; }
+.spot-preview h3 { margin: 0; font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; }
+.spot-preview p { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+mark { background: rgba(254, 188, 46, .45); color: inherit; border-radius: 2px; }
+.spot-opt[aria-selected="true"] mark { background: rgba(255, 255, 255, .28); }
+
+/* ---------- boot ---------- */
+.boot { position: fixed; inset: 0; z-index: 10000; background: var(--boot-bg); display: grid; place-content: center; justify-items: center; gap: 32px; transition: opacity 260ms ease; }
+.boot.done { opacity: 0; pointer-events: none; }
+.boot-mark { width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; font-size: 28px; font-weight: 700; color: var(--sand); letter-spacing: -0.02em; background: linear-gradient(160deg, var(--bay-1), var(--bay-0)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.boot-bar { width: 168px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.boot-bar i { display: block; height: 100%; width: 100%; background: var(--boot-bar); border-radius: 3px; transform-origin: 0 50%; transform: scaleX(0); animation: bootbar 620ms var(--ease-in-out) forwards; }
+@keyframes bootbar { to { transform: scaleX(1); } }
+
+/* reduced motion: keep fades, drop travel */
+@media (prefers-reduced-motion: reduce) {
+  .shimmer rect { animation: none; }
+  .boot { display: none; }
+  .desk-icon:hover .appicon, .desk-icon:active .appicon { transform: none; }
+}

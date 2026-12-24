@@ -1,0 +1,60 @@
+/* v2 design tokens: colour, font, radius, shadow and easing. Ported from the approved spike. */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, system-ui, "Inter", "Segoe UI", sans-serif;
+
+  --ink: #1d1d1f;
+  --ink-2: #3c3c41;
+  --ink-3: #5f5f66;          /* 5.9:1 on --win */
+  --win: #fbfaf8;
+  --win-side: #f1efeb;
+  --win-bar: #ecebe7;
+  --sep: rgba(29, 29, 31, .09);
+  --hover: rgba(29, 29, 31, .055);
+  --accent: #0a62cf;         /* selection, focus */
+  --accent-ink: #ffffff;
+
+  --now: #12733a;            /* 5.9:1 on white */
+  --now-bg: #e4f4e8;
+
+  --menubar-h: 28px;
+  --dock-base: 54px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --shadow-win: 0 0 0 .5px rgba(0, 0, 0, .22), 0 1px 1.5px rgba(0, 0, 0, .08), 0 12px 24px -8px rgba(8, 20, 30, .22), 0 40px 90px -20px rgba(8, 20, 30, .55);
+  --shadow-win-blur: 0 0 0 .5px rgba(0, 0, 0, .16), 0 10px 24px -10px rgba(8, 20, 30, .25), 0 26px 60px -24px rgba(8, 20, 30, .4);
+  --shadow-pop: 0 0 0 .5px rgba(0, 0, 0, .2), 0 10px 32px -6px rgba(8, 20, 30, .38);
+  color-scheme: light;
+
+  /* surfaces and named colours, hoisted from the spike's stylesheet */
+  --white: #fff;
+  --black: #000;
+  --dark-ink: #f2f2f4;
+  --sand: #f6c79a;
+  --ink-4: #9a9aa0;
+  --viewer-bg: #111113;
+  --light-close: #ff5f57;
+  --light-min: #febc2e;
+  --light-zoom: #28c840;
+  --btn-hover: #f6f5f2;
+  --boot-bar: #e9e7e2;
+  --dark-title: #d8d8dc;
+  --light-off: #d6d4cf;
+  --dark-note: #d4d4d8;
+  --dark-label: #a1a1aa;
+  --placeholder: #8a8a90;
+  --dark-light-off: #4a4a4e;
+  --icon-c1: #444;
+  --icon-c2: #222;
+  --dark-bar: #2a2a2d;
+  --bay-1: #21425a;
+  --dark-win: #1c1c1e;
+  --ground: #14293a;
+  --label-pill: rgba(15, 34, 50, .68);  /* --bay-0 at 68%: white labels stay >= 4.5:1 over any part of the wallpaper */
+  --bay-0: #0f2232;
+  --poster-bg: #0c1a1f;
+  --boot-bg: #0b1218;
+  --accent-hover: #0857bb;
+}

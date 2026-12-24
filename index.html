@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sainadth Pagadala</title>
+<meta name="description" content="Sainadth Pagadala's projects, with links to the code. Jobs and awards in About.">
+<meta name="theme-color" content="#14293a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314293a'/%3E%3Ctext x='16' y='21' font-family='system-ui' font-size='13' font-weight='700' fill='%23f6c79a' text-anchor='middle'%3ESP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/os/tokens.css">
+<link rel="stylesheet" href="css/os/desktop.css">
+<link rel="stylesheet" href="css/os/windows.css">
+<link rel="stylesheet" href="css/os/phone.css">
+<noscript><style>.boot, .mac, .ios, .skip-link { display: none !important; }</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#desktop">Skip to desktop</a>
+<!-- Wallpaper: Corpus Christi Bay at dusk, drawn in SVG. Shared by desktop and phone. -->
+<div class="wallpaper" aria-hidden="true">
+  <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0f2232"/>
+        <stop offset=".34" stop-color="#21425a"/>
+        <stop offset=".54" stop-color="#5e6f85"/>
+        <stop offset=".63" stop-color="#b98376"/>
+        <stop offset=".685" stop-color="#eeb08a"/>
+        <stop offset=".70" stop-color="#f7cfa2"/>
+      </linearGradient>
+      <radialGradient id="glow" cx="880" cy="690" r="560" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffd7a6" stop-opacity=".95"/>
+        <stop offset=".25" stop-color="#f3a27f" stop-opacity=".45"/>
+        <stop offset=".6" stop-color="#b7697a" stop-opacity=".12"/>
+        <stop offset="1" stop-color="#b7697a" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="coolfield" cx="250" cy="180" r="620" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#2f6f78" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#2f6f78" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6f7e8a"/>
+        <stop offset=".08" stop-color="#3d5f6b"/>
+        <stop offset=".45" stop-color="#173f49"/>
+        <stop offset="1" stop-color="#08202a"/>
+      </linearGradient>
+      <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffd2a2" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#ffd8ad" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#ffd2a2" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .55 0"/></filter>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#sky)"/>
+    <rect width="1600" height="1000" fill="url(#coolfield)"/>
+    <rect width="1600" height="700" fill="url(#glow)"/>
+    <!-- high cloud bands -->
+    <g fill="#f2b896" opacity=".22" filter="url(#soft)">
+      <ellipse cx="420" cy="520" rx="380" ry="16"/>
+      <ellipse cx="1180" cy="470" rx="420" ry="12"/>
+      <ellipse cx="760" cy="590" rx="520" ry="10"/>
+    </g>
+    <g fill="#8fa3b8" opacity=".18" filter="url(#soft)">
+      <ellipse cx="1300" cy="260" rx="360" ry="28"/>
+      <ellipse cx="300" cy="330" rx="300" ry="20"/>
+    </g>
+    <!-- sun -->
+    <circle cx="880" cy="690" r="120" fill="#ffd9ac" opacity=".35" filter="url(#soft)"/>
+    <circle cx="880" cy="694" r="34" fill="#fff0d6"/>
+    <!-- far shore + bridge -->
+    <path d="M0 694 C120 690 220 688 330 691 S560 692 640 694 L640 700 L0 700Z" fill="#41505e" opacity=".85"/>
+    <path d="M1060 696 C1180 690 1300 689 1420 692 S1560 693 1600 692 L1600 700 L1060 700Z" fill="#3f4d5b" opacity=".9"/>
+    <g stroke="#3a4856" fill="none" opacity=".9">
+      <path d="M1140 676 L1500 676" stroke-width="3"/>
+      <path d="M1250 676 L1250 600 M1390 676 L1390 600" stroke-width="4"/>
+      <g stroke-width=".9">
+        <path d="M1250 604 L1160 676 M1250 612 L1180 676 M1250 622 L1200 676 M1250 632 L1222 676"/>
+        <path d="M1250 604 L1318 676 M1250 612 L1300 676 M1250 622 L1282 676 M1250 632 L1266 676"/>
+        <path d="M1390 604 L1322 676 M1390 612 L1340 676 M1390 622 L1358 676 M1390 632 L1374 676"/>
+        <path d="M1390 604 L1480 676 M1390 612 L1460 676 M1390 622 L1440 676 M1390 632 L1418 676"/>
+      </g>
+      <path d="M1140 676 L1120 696 M1500 676 L1530 696" stroke-width="3"/>
+    </g>
+    <!-- water -->
+    <rect y="698" width="1600" height="302" fill="url(#water)"/>
+    <g class="shimmer" fill="url(#streak)">
+      <rect x="820" y="704" width="120" height="3" rx="1.5"/>
+      <rect x="790" y="716" width="180" height="3" rx="1.5" opacity=".8"/>
+      <rect x="840" y="730" width="90" height="2.5" rx="1.25" opacity=".7"/>
+      <rect x="760" y="748" width="230" height="3" rx="1.5" opacity=".55"/>
+      <rect x="815" y="770" width="140" height="2.5" rx="1.25" opacity=".45"/>
+      <rect x="730" y="796" width="300" height="3" rx="1.5" opacity=".32"/>
+      <rect x="800" y="830" width="170" height="2.5" rx="1.25" opacity=".22"/>
+      <rect x="700" y="872" width="360" height="3" rx="1.5" opacity=".14"/>
+    </g>
+    <!-- near dune + sea oats, bottom left -->
+    <path d="M0 860 C140 820 260 812 380 836 C470 854 520 900 560 1000 L0 1000Z" fill="#0b1c22"/>
+    <g stroke="#0b1c22" stroke-width="3" stroke-linecap="round" fill="none">
+      <path d="M90 840 Q96 770 120 720"/><path d="M130 830 Q128 760 108 706"/><path d="M180 826 Q190 770 214 736"/>
+      <path d="M240 822 Q236 760 220 724"/><path d="M300 828 Q312 774 336 748"/><path d="M60 852 Q52 800 34 768"/>
+    </g>
+    <g fill="#0b1c22">
+      <ellipse cx="120" cy="718" rx="4" ry="12" transform="rotate(24 120 718)"/>
+      <ellipse cx="108" cy="704" rx="4" ry="11" transform="rotate(-18 108 704)"/>
+      <ellipse cx="214" cy="734" rx="4" ry="11" transform="rotate(30 214 734)"/>
+      <ellipse cx="220" cy="722" rx="3.5" ry="10" transform="rotate(-12 220 722)"/>
+      <ellipse cx="336" cy="746" rx="4" ry="11" transform="rotate(40 336 746)"/>
+      <ellipse cx="34" cy="766" rx="3.5" ry="10" transform="rotate(-30 34 766)"/>
+    </g>
+    <rect width="1600" height="1000" filter="url(#grain)" opacity=".16"/>
+  </svg>
+</div>
+
+<!-- ================= DESKTOP ================= -->
+<div id="mac" class="mac">
+  <header class="menubar" aria-label="Menu bar">
+    <div class="mb-left" id="mb-menus" role="menubar" aria-label="Menus"></div>
+    <div class="mb-right">
+      <button class="mb-item mb-icon" id="mb-search" type="button" aria-label="Search projects, jobs and awards (Command K)">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <time class="mb-clock" id="mb-clock" aria-live="off"></time>
+    </div>
+  </header>
+
+  <main id="desktop" class="desktop" aria-label="Desktop" tabindex="-1">
+    <h1 class="sr-only">Sainadth Pagadala, projects as a desktop</h1>
+    <nav class="desk-icons" id="desk-icons" aria-label="Projects"></nav>
+    <div id="windows" class="windows"></div>
+  </main>
+
+  <nav class="dock-wrap" aria-label="Dock">
+    <div class="dock" id="dock">
+      <div class="dock-bg" aria-hidden="true"></div>
+      <ul class="dock-items" id="dock-items"></ul>
+    </div>
+  </nav>
+</div>
+
+<!-- ================= PHONE ================= -->
+<div id="ios" class="ios">
+  <div class="ios-status" aria-hidden="true"><span id="ios-time"></span><span class="ios-island"></span><span class="ios-bat"><i></i></span></div>
+  <main class="ios-home" aria-label="Home screen">
+    <h1 class="sr-only">Sainadth Pagadala, projects</h1>
+    <section class="ios-widget" id="ios-widget" aria-label="About Sainadth"></section>
+    <button class="ios-search" id="ios-search" type="button">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Search
+    </button>
+    <ul class="ios-grid" id="ios-grid" aria-label="Projects"></ul>
+  </main>
+  <nav class="ios-dock" aria-label="Phone dock"><ul id="ios-dock"></ul></nav>
+  <div id="sheets"></div>
+</div>
+
+<!-- Search (desktop + phone) -->
+<div class="spot-scrim" id="spot" hidden>
+  <div class="spot" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="spot-field">
+      <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="spot-input" type="text" role="combobox" aria-expanded="false" aria-controls="spot-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search projects, jobs and awards" aria-label="Search projects, jobs and awards">
+      <kbd class="spot-esc">esc</kbd>
+    </div>
+    <div class="spot-body">
+      <ul id="spot-list" class="spot-list" role="listbox" aria-label="Results"></ul>
+      <div id="spot-preview" class="spot-preview" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-mark">SP</div>
+  <div class="boot-bar"><i></i></div>
+</div>
+
+<p class="sr-only" id="live" aria-live="polite"></p>
+<noscript>
+  <main class="noscript-list">
+    <h1>Sainadth Pagadala</h1>
+    <p>The desktop needs JavaScript. Projects, jobs, open-source work and awards are listed here.</p>
+    <h2>Projects</h2>
+    <ul>
+      <li><strong>HatchWatch</strong> <span>Camera evidence for human-led sea turtle nest checks.</span> <a href="https://github.com/sainadth/hatchwatch">GitHub</a> · <a href="https://github.com/nothing2me/hatchwatch">Team repo</a> · <a href="https://devpost.com/software/hatchwatch">Devpost</a></li>
+      <li><strong>FieldTracker</strong> <span>iOS app for TAMUCC field data collection: GPS paths and photo stops for research validation.</span></li>
+      <li><strong>CodeGuardian</strong> <span>Multi-agent code review and security analysis. Graduate capstone.</span> <a href="https://github.com/sainadth/CodeGuardian-Public">GitHub</a></li>
+      <li><strong>vizhealth</strong> <span>Public health dashboard for the City of Corpus Christi.</span></li>
+      <li><strong>SproutRoute</strong> <span>Supply-chain transparency from farm sensor to consumer QR scan. Built for Invent for the Planet.</span></li>
+      <li><strong>SurplusSignal</strong> <span>Native iOS app that helps donors move time-sensitive surplus food to recipients. Built for Esri's Weekend of Innovation.</span></li>
+      <li><strong>Bliss Builder</strong> <span>Makes ASMR YouTube Shorts with AI and uploads them through an n8n workflow.</span> <a href="https://github.com/sainadth/bliss-builder">GitHub</a> · <a href="https://www.youtube.com/@asmr_peacemaker">YouTube channel</a></li>
+      <li><strong>MediaBundle</strong> <span>Swift framework that lets several Mac apps open and edit the same media project at the same time.</span></li>
+    </ul>
+    <h2>About</h2>
+    <p>I build systems software and Swift SDKs. MS CS, Texas A&amp;M–Corpus Christi, Dec 2026. Corpus Christi, Texas.</p>
+    <p><a href="mailto:sainadthpagadala@gmail.com">Email</a> · <a href="https://github.com/sainadth">GitHub</a> · <a href="https://www.linkedin.com/in/pagadala-sainadth/">LinkedIn</a> · <a href="https://leetcode.com/u/sainadth/">LeetCode</a></p>
+    <h2>Jobs</h2>
+    <ul>
+      <li><strong>Esri: Software Engineer Intern, ArcGIS Maps SDK for Swift</strong> <span>Aug 2026</span><p>Built a telemetry component, moved 25+ test files to Swift Testing, and extracted the OpenAPI generator. The internship led to a full-time offer.</p></li>
+      <li><strong>Conrad Blucher Institute: Graduate Research Assistant</strong> <span>Jun 2025 – Dec 2026</span><p>Worked on the SOLWEIG pipeline. Taught 12 REEU undergraduates.</p></li>
+      <li><strong>TCS: Systems Engineer</strong> <span>Aug 2021 – Dec 2024</span><p>Wrote C++/ACE for Ericsson nodes. Cut about 40 minutes from upgrade-package preparation. Took KeyLime TPM attestation to a production trial.</p></li>
+    </ul>
+    <h2>Open source</h2>
+    <ul>
+      <li><strong>Apple swift-collections: Heap build fix</strong> <span>Nov 2026</span><p>Fixed a build failure in the Heap module that broke code calling its invariant check in builds with internal checks enabled. Aligned the function's access level across build configurations and added a regression test. Released in Swift Collections 1.7.6.</p><p><a href="https://github.com/apple/swift-collections/pull/825">Pull request #825</a></p></li>
+      <li><strong>Swift runtime: reference-counting bug I helped surface</strong> <span>Nov 2026</span><p>My benchmarks of a proposed Deque change showed 8-thread copies still cost about 1,900 ns, against under 1 ns for Array's empty storage. The maintainer traced it to the runtime, and the maintainer's fix is merged.</p><p><a href="https://github.com/apple/swift-collections/pull/843#issuecomment-6701581545">My benchmark</a> · <a href="https://github.com/swiftlang/swift/pull/94088">Runtime fix</a></p></li>
+      <li><strong>Apple swift-temporal-sdk: tracing tests on InMemoryTracer</strong> <span>Nov 2026</span><p>Replaced the SDK's custom test tracer with the upstream InMemoryTracer from swift-distributed-tracing. The inbound tests now also check that each span's parent is the caller's span. Merged.</p><p><a href="https://github.com/apple/swift-temporal-sdk/pull/214">Pull request #214</a></p></li>
+    </ul>
+    <h2>Awards</h2>
+    <ul>
+      <li><strong>IslanderHack 2026, 1st place: HatchWatch</strong> <span>Oct 2026</span><p>Won first place with team Oceanos. Received an interview invite for the MLH Commit Fellowship.</p></li>
+      <li><strong>National Cyber League</strong> <span>Fall 2026</span><p>Team Game: 14th of 3,034 in the Standard Student Bracket (100th percentile), 3000/3000 at 98.8% accuracy. Individual Game: 166th of 5,961 (98th percentile).</p><p><a href="https://cyberskyline.com/report/L8575919JC3T">Team report</a> · <a href="https://cyberskyline.com/report/PYUX6VP9JCVL">Individual report</a></p></li>
+      <li><strong>National Cyber League</strong> <span>Spring 2026</span><p>Team Game: 19th of 3,634 (100th percentile), 3000/3000, all 9 categories complete, Cryptography 360/360 at 100% accuracy. Individual Game: 288th of 7,010 (96th percentile).</p><p><a href="https://cyberskyline.com/report/QVMJ0UQTMN3V">Team report</a> · <a href="https://cyberskyline.com/report/704V1W42KQ1Q">Individual report</a></p></li>
+      <li><strong>Outstanding Project Award, Advanced Software Engineering</strong> <span>Spring 2026</span><p>For CodeGuardian. Awarded to our three-person team.</p></li>
+      <li><strong>Invent for the Planet 2026, 2nd place: SproutRoute</strong> <span>2026</span><p>Runner-up at Texas A&amp;M University–Corpus Christi with team Sprout Route.</p><p><a href="https://www.tamucc.edu/research/student-research/invent-for-the-planet-past-winners.php">Winners page</a></p></li>
+      <li><strong>IslanderHack 2025, 2nd place: bAI Watch</strong> <span>2025</span><p>Placed second with team bAI Watch.</p><p><a href="https://devpost.com/software/bai-watch">Devpost</a></p></li>
+    </ul>
+  </main>
+</noscript>
+
+<script src="content/projects.js"></script>
+<script src="content/about.js"></script>
+<script src="js/os/util.js"></script>
+<script src="js/os/data.js"></script>
+<script src="js/os/views.js"></script>
+<script src="js/os/windows.js"></script>
+<script src="js/os/dock.js"></script>
+<script src="js/os/search.js"></script>
+<script src="js/os/phone.js"></script>
+<script src="js/os/boot.js"></script>
+</body>
+</html>
