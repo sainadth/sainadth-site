@@ -1,0 +1,83 @@
+/* Phone: home screen and sheets (max-width 760px). */
+/* ================= PHONE ================= */
+@media (max-width: 760px) {
+  body { overflow: hidden; }
+  .mac { display: none; }
+  .ios { display: block; position: fixed; inset: 0; z-index: 1; color: var(--white); }
+  .ios-status { position: absolute; inset: 0 0 auto 0; height: 50px; display: flex; justify-content: space-between; align-items: center; padding: 8px 32px 0 32px; font-weight: 600; font-size: 16px; z-index: 3; font-variant-numeric: tabular-nums; }
+  .ios-island { position: absolute; left: 50%; top: 12px; width: 128px; height: 34px; margin-left: -64px; border-radius: 20px; background: var(--black); }
+  .ios-bat { width: 26px; height: 12px; border-radius: 4px; box-shadow: inset 0 0 0 1.2px rgba(255, 255, 255, .6); padding: 2px; position: relative; }
+  .ios-bat i { display: block; height: 100%; width: 72%; background: var(--white); border-radius: 2px; }
+  .ios-bat::after { content: ""; position: absolute; right: -4px; top: 4px; width: 2px; height: 4px; border-radius: 0 1px 1px 0; background: rgba(255, 255, 255, .6); }
+  .ios-home { position: absolute; inset: 0; overflow-y: auto; padding: 64px 16px 128px; -webkit-overflow-scrolling: touch; }
+  .ios-widget {
+    border-radius: 24px; padding: 16px 16px 16px; color: var(--white);
+    background: rgba(12, 28, 40, .42);
+    -webkit-backdrop-filter: saturate(160%) blur(24px); backdrop-filter: saturate(160%) blur(24px);
+    box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .2);
+  }
+  .ios-widget .w-top { display: flex; gap: 12px; align-items: center; }
+  .ios-widget .w-mark { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .16); font-weight: 700; font-size: 16px; }
+  .ios-widget h2 { margin: 0; font-size: 18px; letter-spacing: -0.01em; line-height: 1.2; }
+  .ios-widget .w-role { margin: 1px 0 0; font-size: 13px; color: rgba(255, 255, 255, .85); }
+  .ios-widget ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; font-size: 14px; line-height: 1.35; }
+  .ios-widget li { display: flex; gap: 8px; }
+  .ios-widget li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--sand); margin-top: 8px; flex: none; }
+  .ios-search {
+    margin: 16px auto 0; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 24px; border-radius: 22px;
+    background: rgba(12, 28, 40, .38); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+    color: var(--white); font-size: 14px; font-weight: 500; box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .2);
+    transition: transform 140ms var(--ease-out);
+  }
+  .ios-search:active { transform: scale(.96); }
+  .ios-grid { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 24px; column-gap: 8px; }
+  .ios-app { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 8px; color: var(--white); }
+  .ios-app .ic { width: 62px; height: 62px; transition: transform 160ms var(--ease-out); }
+  .ios-app:active .ic { transform: scale(.92); }
+  /* Labels sit on a frosted pill (spec 4.6). A long name wraps at its <wbr> rather than truncating. */
+  .ios-app > span:not(.ic) {
+    font-size: 12px; font-weight: 500; line-height: 16px; padding: 0 4px; border-radius: 6px; text-wrap: balance;
+    width: max-content; max-width: calc(100% + 8px); margin: 0 -4px; /* may use half of each 8px column gap, never more */
+    background: var(--label-pill); -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+  }
+  .ios-app:focus-visible { outline: none; }
+  .ios-app:focus-visible .ic { outline: 2px solid var(--white); outline-offset: 3px; border-radius: 23%; }
+  .ios-dock { position: absolute; left: 12px; right: 12px; bottom: 16px; z-index: 2; border-radius: 30px; padding: 16px 16px; background: rgba(230, 228, 224, .3); -webkit-backdrop-filter: saturate(160%) blur(24px); backdrop-filter: saturate(160%) blur(24px); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .3); }
+  .ios-dock ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-around; }
+  .ios-dock .ios-app > span:not(.ic) { display: none; }
+
+  .sheet {
+    position: fixed; inset: 0; z-index: 50; background: var(--win); color: var(--ink);
+    display: flex; flex-direction: column; transform-origin: 0 0; outline: none;
+    border-radius: 0; overflow: hidden;
+  }
+  .sheet-bar { flex: none; padding: 48px 16px 8px; display: grid; grid-template-columns: 72px 1fr 72px; align-items: center; background: rgba(251, 250, 248, .92); box-shadow: inset 0 -.5px 0 var(--sep); touch-action: none; position: relative; }
+  .sheet-bar::before { content: ""; position: absolute; top: 8px; left: 50%; width: 36px; height: 5px; transform: translateX(-50%); border-radius: 3px; background: rgba(0, 0, 0, .18); }
+  .sheet-bar h2 { margin: 0; font-size: 16px; font-weight: 650; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sheet-bar .done { justify-self: end; font-size: 16px; font-weight: 600; color: var(--accent); min-width: 44px; min-height: 44px; padding: 0 4px; }
+  .sheet-bar .back { justify-self: start; font-size: 16px; color: var(--accent); min-width: 44px; min-height: 44px; padding: 0; }
+  /* every control inside a sheet is a 44 px target */
+  .sheet-body button, .sheet-body a.btn, .sheet-body .btn { min-height: 44px; }
+  .sheet-body .row-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .sheet-body { flex: 1; position: relative; overflow-y: auto; padding: 16px 16px 48px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  .sheet.dark { background: var(--viewer-bg); color: var(--dark-ink); }
+  .sheet.dark .sheet-bar { background: rgba(28, 28, 30, .94); }
+  .sheet.dark .sheet-bar h2 { color: var(--dark-ink); }
+  .sheet.dark .sheet-bar::before { background: rgba(255, 255, 255, .25); }
+  .sheet .viewer { margin: -16px -16px 0; }
+  .sheet .proj-stack { margin: -16px -16px 0; }
+
+  .sheet .about { grid-template-columns: 1fr; }
+  .sheet .about-intro { padding: 16px 0 24px; }
+  .sheet .about-history { overflow: visible; padding: 0 0 24px; box-shadow: none; }
+
+  .spot { top: 48px; border-radius: 16px; }
+  .spot-body { grid-template-columns: 1fr; height: min(60vh, 460px); }
+  .spot-preview { display: none; }
+  .spot-field input { font-size: 18px; }
+  .spot-esc { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-app:active .ic, .ios-search:active { transform: none; }
+}
